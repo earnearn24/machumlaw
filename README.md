@@ -1,11 +1,10 @@
-https://earnearn24.github.com/machumlaw
 # The 맞춤 맞춤법 게임
 
 하루 다섯 문제로 하는 맞춤법 훈련 게임입니다. 위아래 두 화면 게임기 모양의 웹앱이고, 가입 없이 바로 시작합니다.
 
 ## 바로 해 보기
 
-(제출 URL)
+https://earnearn24.github.io/machumlaw/
 
 설치할 것이 없습니다. 주소를 열면 바로 실행됩니다. PC와 휴대폰 브라우저에서 모두 됩니다.
 
@@ -22,7 +21,7 @@ https://earnearn24.github.com/machumlaw
 - 화면의 보기를 직접 누르거나, 게임기의 방향 버튼(▲ ▼ ◀ ▶)으로 고릅니다.
 - `메뉴` 버튼: 메뉴 화면으로 갑니다.
 - `소리` 버튼: 효과음을 켜고 끕니다.
-- `가 나` 버튼: 글자 크기를 바꿉니다.
+- `가` `나` 버튼: 보기 가, 나 가운데 하나를 고릅니다.
 
 ## 특징
 
@@ -34,13 +33,15 @@ https://earnearn24.github.com/machumlaw
 
 ## 만든 방법
 
-- HTML, CSS, JavaScript만으로 만든 한 파일짜리 웹앱입니다. 외부 라이브러리와 서버가 없습니다.
+- HTML, CSS, JavaScript만으로 만든 웹앱입니다. 외부 라이브러리와 서버가 없습니다.
 - GitHub Pages로 배포했습니다.
 - AI(Claude)와 대화하며 말로 기획하고 고쳐 가는 방식(바이브 코딩)으로 만들었습니다.
 
 ## 파일 구성
 
-- `index.html`: 게임 전체(화면, 문제, 소리, 저장)
+- `index.html`: 화면 뼈대
+- `styles.css`: 게임기 모양과 화면 꾸밈
+- `script.js`: 문제, 채점, 소리, 저장
 - `sw.js`: 오프라인 실행과 새 판 반영을 맡는 서비스 워커
 - `manifest.webmanifest`, 아이콘 파일: 홈 화면 설치용
 

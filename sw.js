@@ -1,9 +1,9 @@
 // The 맞춤 맞춤법 게임의 서비스 워커. 인터넷이 없어도 열리게 한다.
 // - 페이지는 열 때마다 서버에 새 판이 있는지 묻고(no-cache), 인터넷이 안 될 때만 저장해 둔 판을 쓴다.
 // - 이 주소(yangjinhyeok22.github.io)는 다른 앱과 함께 쓴다. 그래서 이름이 matchum- 으로 시작하는 저장분만 다루고 남의 것은 건드리지 않는다.
-var PREFIX = 'matchum-', CACHE = PREFIX + 'c59eab37';
+var PREFIX = 'matchum-', CACHE = PREFIX + '93259701';
 var HOME = new URL('./', self.location).pathname;           // 예: /machumlaw/
-var FILES = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+var FILES = ['./index.html', './styles.css', './script.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 function mine(req) { return caches.open(CACHE).then(function (c) { return c.match(req); }); }
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -24,6 +24,13 @@ self.addEventListener('fetch', function (e) {
       if (r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put('./index.html', cp); }); }
       return r;
     }).catch(function () { return mine('./index.html'); }));
+    return;
+  }
+  if (/\/(styles\.css|script\.js)$/.test(u.pathname)) {      // 화면과 짝이 맞아야 하므로 페이지처럼 늘 새 판을 먼저 묻는다
+    e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).then(function (r) {
+      if (r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, cp); }); }
+      return r;
+    }).catch(function () { return mine(e.request); }));
     return;
   }
   e.respondWith(mine(e.request).then(function (hit) { return hit || fetch(e.request); }));
