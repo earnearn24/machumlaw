@@ -632,7 +632,12 @@ if (typeof module !== 'undefined') module.exports = { BANK: BANK, HOLD: HOLD };
 var CONFIG = {
   name: 'The 맞춤 맞춤법 게임',
   tag: '맞춤맞춤법게임',          // 공유 문구 해시태그(스레드는 주제 태그)
-  appUrl: 'https://yangjinhyeok22.github.io/machumlaw/',                     // 공개 주소. 넣으면 공유 문구 맨 아래에 붙는다.
+  // 공개 주소. 공유 문구 맨 아래에 붙는다.
+  // 지금 열린 주소(https)를 그대로 쓰고, 주소가 없는 곳(node 테스트, file://)에서만 정식 주소로 대신한다.
+  // 그래서 리포를 옮기거나 포크해도 코드를 고칠 필요가 없다.
+  appUrl: (typeof location !== 'undefined' && /^https?:$/.test(location.protocol))
+    ? location.origin + new URL('./', location.href).pathname
+    : 'https://earnearn24.github.io/machumlaw/',
   dayOne: '2026-11-11',           // 제1회 날짜(한국 시간)
   version: 'v0.6.1',
   boxDays: [0, 1, 3, 7, 21],      // 오답 상자 칸별 복습 간격(일). 21일까지 맞히면 졸업.
@@ -1604,10 +1609,11 @@ var Card = (function () {
     }
   };
   /* ---------- 앱으로 설치, 첫 페이지로 ---------- */
-  var HOME_URL = 'https://yangjinhyeok22.github.io/machumlaw/', installEvt = null;
+  var HOME_URL = CONFIG.appUrl, installEvt = null;   // 공개 주소는 CONFIG.appUrl 한 곳에서만 정한다
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
   window.addEventListener('appinstalled', function () { installEvt = null; toast('설치했습니다'); });
-  function onSite() { return location.hostname === 'yangjinhyeok22.github.io'; }
+  // 서비스 워커와 앱 설치는 https(또는 개발용 localhost)에서만 된다. 특정 주소에 묶지 않는다.
+  function onSite() { return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1'; }
   function installed() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
   function platform() {
     var u = navigator.userAgent;
